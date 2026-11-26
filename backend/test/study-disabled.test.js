@@ -32,6 +32,8 @@ test("configuração pública informa que o estudo está desligado", async () =>
   const response = await fetch(`${baseUrl}/api/config`);
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { features: { study: false } });
+  // Fora do staging, nada de pedir aos buscadores para não indexar.
+  assert.equal(response.headers.get("x-robots-tag"), null);
 });
 
 test("questionário responde 404 com o estudo desligado, antes mesmo de exigir login", async () => {

@@ -111,7 +111,7 @@ A ordem das fases segue a prioridade: primeiro estabilizar, depois criar a base 
 Correções pequenas e pontuais antes de qualquer funcionalidade nova.
 
 - [ ] Rotacionar credenciais de serviços externos
-- [x] Script de backup do banco (`npm run backup`)
+- [x] Script de backup do banco (hoje `npm run db:backup`)
 - [x] Impedir que uma falha de leitura do banco sobrescreva os dados existentes
 - [x] Impedir pontuação duplicada em envios simultâneos do mesmo desafio
 - [x] Endurecer o fluxo de recuperação de senha (link de teste só em desenvolvimento, URL fixa por configuração, resposta sem revelar contas cadastradas)
@@ -176,7 +176,8 @@ IA como coach auditável.
 
 ### Fase 6 — Operação `P3`
 
-- [ ] Hospedagem sem hibernação, ambiente de staging e backups testados
+- [x] Ambiente de staging e backups testados, com restauração conferida ([guia de operação](docs/operacao.md))
+- [ ] Hospedagem sem hibernação
 - [x] Logs estruturados, monitoramento de erros e alertas
 - [ ] Login com Google/Microsoft
 - [ ] Planos e cobrança

@@ -42,6 +42,8 @@ const FRONTEND_URL = process.env.FRONTEND_URL;
 // Estudo piloto do TCC (questionários pré e pós). Desligado por padrão desde o fim do estudo;
 // com STUDY_ENABLED=true os convites e questionários voltam para a jornada.
 const STUDY_ENABLED = String(process.env.STUDY_ENABLED || "").trim() === "true";
+// Staging: pede aos buscadores que não indexem nem sigam o site (cabeçalho X-Robots-Tag).
+const ROBOTS_NOINDEX = String(process.env.ROBOTS_NOINDEX || "").trim() === "true";
 const STUDY_MIN_CHALLENGES = 10;
 const STUDY_VERSION = 2;
 // Versão vigente dos Termos de uso e da Política de privacidade (data da publicação).
@@ -75,6 +77,7 @@ module.exports = {
   ADMIN_PASSWORD,
   FRONTEND_URL,
   STUDY_ENABLED,
+  ROBOTS_NOINDEX,
   STUDY_MIN_CHALLENGES,
   STUDY_VERSION,
   TERMS_VERSION,

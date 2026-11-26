@@ -2,7 +2,14 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 
-const { IS_PRODUCTION, PORT, FRONTEND_DIR, FRONTEND_URL, STUDY_ENABLED } = require("./config");
+const {
+  IS_PRODUCTION,
+  PORT,
+  FRONTEND_DIR,
+  FRONTEND_URL,
+  STUDY_ENABLED,
+  ROBOTS_NOINDEX,
+} = require("./config");
 const { createSameOriginCheck } = require("./middleware/origin");
 const { apiLimiter } = require("./middleware/rateLimits");
 const authRoutes = require("./routes/auth");
@@ -52,6 +59,12 @@ app.use(
     },
   }),
 );
+if (ROBOTS_NOINDEX) {
+  app.use((_req, res, next) => {
+    res.set("X-Robots-Tag", "noindex, nofollow");
+    next();
+  });
+}
 app.use(express.json());
 app.use(express.static(FRONTEND_DIR));
 app.use("/api", apiLimiter, createSameOriginCheck(allowedOrigins));

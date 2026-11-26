@@ -53,6 +53,7 @@ test("valores mal formatados são recusados", () => {
     EMAIL_PROVIDER: "sendgrid",
     ADMIN_EMAIL: "admin",
     STUDY_ENABLED: "sim",
+    ROBOTS_NOINDEX: "1",
   });
 
   for (const name of [
@@ -64,6 +65,7 @@ test("valores mal formatados são recusados", () => {
     "EMAIL_PROVIDER",
     "ADMIN_EMAIL",
     "STUDY_ENABLED",
+    "ROBOTS_NOINDEX",
   ]) {
     assert.ok(
       errors.some((e) => e.startsWith(name)),

@@ -1,4 +1,5 @@
-// Virada para o PostgreSQL: importa um backup JSON (gerado por `npm run backup`) para o banco
+// Virada para o PostgreSQL: importa um backup JSON do formato antigo (o documento único que
+// ficava no Upstash Redis, salvo pelo antigo `npm run backup`) para o banco
 // apontado por DATABASE_URL. Cria as tabelas se for preciso e só roda num banco sem usuários.
 // Uso: node backend/scripts/import-json-to-postgres.js caminho/do/backup.json
 const fs = require("fs");

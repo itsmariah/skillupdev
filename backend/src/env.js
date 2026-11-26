@@ -98,9 +98,11 @@ function validateEnv(env = process.env) {
     }
   }
 
-  const studyEnabled = read(env, "STUDY_ENABLED");
-  if (studyEnabled && !["true", "false"].includes(studyEnabled)) {
-    errors.push(`STUDY_ENABLED inválido ("${studyEnabled}"): use true ou false.`);
+  for (const name of ["STUDY_ENABLED", "ROBOTS_NOINDEX"]) {
+    const value = read(env, name);
+    if (value && !["true", "false"].includes(value)) {
+      errors.push(`${name} inválido ("${value}"): use true ou false.`);
+    }
   }
 
   // IA

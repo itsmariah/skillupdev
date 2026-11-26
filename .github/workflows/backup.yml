@@ -1,0 +1,57 @@
+name: Backup do banco
+
+# Backup semanal da produção, cifrado e conferido (restaurado num banco em memória e comparado).
+# Fica como artefato da execução por 30 dias. Precisa dos segredos do repositório
+# BACKUP_DATABASE_URL e BACKUP_PASSPHRASE (ver docs/operacao.md); sem eles, a execução avisa e
+# termina sem fazer nada. O repositório é público: o arquivo sai SEMPRE cifrado.
+on:
+  schedule:
+    - cron: "0 9 * * 1" # segundas, 6h no horário de Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    name: Backup e conferência
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+
+    steps:
+      - name: Conferir segredos
+        id: secrets
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::warning::Defina BACKUP_DATABASE_URL e BACKUP_PASSPHRASE nos segredos do repositório."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.secrets.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v6
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+        if: steps.secrets.outputs.ready == 'true'
+
+      - name: Backup cifrado e conferência
+        if: steps.secrets.outputs.ready == 'true'
+        run: npm run db:backup -- --saida "backup-$(date -u +%Y-%m-%dT%H-%M)-cifrado.json"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          name: backup-${{ github.run_number }}
+          path: backup-*-cifrado.json
+          retention-days: 30
+          if-no-files-found: error
